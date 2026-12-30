@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- you found the source. good instinct. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Mariano Forte</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060708">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #060708; --ink: #EDF0F2; --ink-2: #A3ACB5; --ink-3: #6B747D; --g: #43D9A0; --blue: #5AA9FF; --line: rgba(255,255,255,.08); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); font-family: "JetBrains Mono", ui-monospace, monospace; overflow: hidden; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, #000, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, #000, transparent 75%); }
+  body::after { content: ""; position: fixed; width: 60vw; height: 60vw; left: 20vw; top: -20vw; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(67,217,160,.14), transparent 65%); filter: blur(60px); }
+  main { width: min(640px, 100%); }
+  .code { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(6rem, 22vw, 11rem); line-height: .9; letter-spacing: -.06em; background: linear-gradient(100deg, #3FD38A, #43D9A0 40%, #5AA9FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .term { margin-top: 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(8,10,12,.85); overflow: hidden; box-shadow: 0 30px 80px -30px #000; }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; } .bar i:nth-child(1) { background: #FF5F57; } .bar i:nth-child(2) { background: #FEBC2E; } .bar i:nth-child(3) { background: #28C840; }
+  .bar span { margin-left: auto; margin-right: auto; }
+  pre { margin: 0; padding: 18px 18px 20px; font: inherit; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); white-space: pre-wrap; word-break: break-all; }
+  .p { color: var(--g); } .r { color: #FF6B78; } .d { color: var(--ink-3); } .w { color: var(--ink); }
+  .cur { display: inline-block; width: 8px; height: 15px; vertical-align: -2px; background: var(--g); animation: b 1s steps(1) infinite; }
+  @keyframes b { 50% { opacity: 0; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  a.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 11px; font-size: 13.5px; text-decoration: none; color: var(--ink); border: 1px solid rgba(255,255,255,.14); transition: all .2s; }
+  a.btn:hover { border-color: rgba(67,217,160,.5); color: var(--g); }
+  a.btn.primary { color: #03140D; background: linear-gradient(180deg, #5CE6B2, #3CCF95); border-color: transparent; }
+  a.btn.primary:hover { color: #03140D; box-shadow: 0 10px 30px -10px rgba(67,217,160,.7); }
+  @media (prefers-reduced-motion: reduce) { .cur { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="code" aria-hidden="true">404</div>
+  <div class="term" role="img" aria-label="Terminal: page not found">
+    <div class="bar"><i></i><i></i><i></i><span>guest@mariano-forte</span></div>
+    <pre id="out"></pre>
+  </div>
+  <div class="actions">
+    <a class="btn primary" id="home" href="/">← back to the site</a>
+    <a class="btn" href="https://github.com/SUDORM0X">GitHub ↗</a>
+  </div>
+</main>
+<script>
+  // home link that works on a custom domain and on a GitHub Pages project path (/repo/)
+  (function () {
+    var seg = location.pathname.split("/").filter(Boolean);
+    var home = /github\.io$/.test(location.hostname) && seg.length ? "/" + seg[0] + "/" : "/";
+    document.getElementById("home").href = home;
+    var path = location.pathname.replace(/[<>&"]/g, "");
+    var lines = [
+      '<span class="p">~$</span> <span class="w">cd ' + path + '</span>',
+      '<span class="r">bash: cd: ' + path + ': No such file or directory</span>',
+      '<span class="p">~$</span> <span class="w">ls</span>',
+      '<span class="d">research/  projects/  papers.bib  blog/  cve.db  contact.sh</span>',
+      '<span class="p">~$</span> <span class="cur"></span>'
+    ];
+    document.getElementById("out").innerHTML = lines.join("\n");
+  })();
+</script>
+</body>
+</html>

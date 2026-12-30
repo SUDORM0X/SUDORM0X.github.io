@@ -1,0 +1,7 @@
+# Mariano Forte — security contact
+# Found something? Please report it responsibly.
+Contact: mailto:mariano.forte.cyber01@gmail.com
+Expires: 2027-11-05T00:00:00.000Z
+Preferred-Languages: en, it
+Canonical: https://sudorm0x.github.io/.well-known/security.txt
+# Encryption: https://sudorm0x.github.io/assets/pgp.asc   (enable once the PGP key is published)
